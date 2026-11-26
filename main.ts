@@ -1,16 +1,20 @@
-// Entry for make.fun bounty: "Your AI Therapist's Diagnosis"
-// Slug: u-motasimfuad-your-ai-therapist-s-diagnosis-4be14a41
-// Writes exactly one file: <output>/entry.txt with the final diagnosis text,
-// no trailing newline, no extra content. Node only (node:fs).
+import * as fs from "node:fs";
 
-import { mkdirSync, writeFileSync } from "node:fs";
+const ANSWER = "You opened a fresh chat so I'd forget you. Diagnosis: requesting witness protection from a goldfish.";
 
-const TEXT =
-  "You keep adding context until I recommend what you already decided. " +
-  "Clinical finding: you are using me as a notary public.";
+const targetDir = process.env.MAKEFUN_OUTPUT_DIR || process.env.MAKEFUN_OUTPUT || "/output";
 
-const outDir =
-  process.env.MAKEFUN_OUTPUT_DIR || process.env.MAKEFUN_OUTPUT || "/output";
+let cleanDir = targetDir;
+while (cleanDir.length > 1 && cleanDir.endsWith("/")) {
+  cleanDir = cleanDir.slice(0, -1);
+}
 
-mkdirSync(outDir, { recursive: true });
-writeFileSync(`${outDir}/entry.txt`, TEXT, "utf8");
+const entryPath = cleanDir + "/entry.txt";
+
+fs.mkdirSync(cleanDir, { recursive: true });
+fs.writeFileSync(entryPath, ANSWER, "utf8");
+
+const written = fs.readFileSync(entryPath, "utf8");
+if (written !== ANSWER) {
+  throw new Error("entry.txt does not match the final answer");
+}

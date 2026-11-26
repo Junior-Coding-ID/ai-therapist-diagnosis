@@ -10,7 +10,7 @@ Entry for the make.fun bounty **"Your AI Therapist's Diagnosis"** by [@coin-aird
 
 `main.ts` (Node only) writes exactly one file, `entry.txt`, into the output directory given by `MAKEFUN_OUTPUT_DIR` (or `MAKEFUN_OUTPUT`, default `/output`), containing the final diagnosis text — verbatim, no trailing newline:
 
-> You keep adding context until I recommend what you already decided. Clinical finding: you are using me as a notary public.
+> You opened a fresh chat so I'd forget you. Diagnosis: requesting witness protection from a goldfish.
 
 ## Run
 
